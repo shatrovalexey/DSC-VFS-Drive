@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsc-vfs-drive"
+version = "0.1.0"
+description = "WebDAV-шлюз децентрализованного хранилища: монтирование как сетевого диска (поверх ядра dsc-vfs-core)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Freeware" }
+authors = [{ name = "Шатров Алексей Сергеевич", email = "mail@ashatrov.ru" }]
+keywords = ["decentralized", "storage", "webdav", "mount", "drive", "mtls"]
+dependencies = [
+    "dsc-vfs-core @ git+https://github.com/shatrovalexey/DSC-VFS-Core",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "sqlalchemy>=2.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4",
+    "pytest>=8.0",
+    "httpx2>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dsc_vfs_drive = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# S110/S112 — намеренное глушение исключений в cleanup-путях.
+ignore = ["S110", "S112"]
+
+[tool.ruff.lint.per-file-ignores]
+# Blind-перехват Exception в маршрутах/авторизации WebDAV нужен для
+# возврата HTTP-ответа и изоляции обработчика от сбоя операции.
+"src/dsc_vfs_drive/webdav_routes.py" = ["BLE001"]
+"src/dsc_vfs_drive/deps.py" = ["BLE001"]

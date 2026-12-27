@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.git.old
+.git.new
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Инструменты
+.ruff_cache/
+.mypy_cache/
+
+# Node/Gulp
+node_modules/
+web/dist/
+
+# Данные приложения
+data/
+*.db
+*.db-journal
+*.gz
+backups/
+
+# Локальная конфигурация приложения (секреты БД и т.п.) — не коммитится
+config/settings.json
+
+# Пароли внешних хранилищ для e2e-тестов драйверов — не коммитятся
+tests/credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.kate-swp
+.*.kate-swp
+
+# Буфер передачи состояния между сессиями MultiTool (не коммитится)
+TASK.md
+
+# ОС
+.DS_Store
+Thumbs.db
+# Внутренняя памятка для модели (не коммитится)
+prompt.txt
+
+# Исходники генерации LICENSE.pdf (не коммитятся)
+LICENSE.build.cjs
+LICENSE.artifact.json
