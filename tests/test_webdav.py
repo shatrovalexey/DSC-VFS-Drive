@@ -10,7 +10,7 @@ from __future__ import annotations
 import base64
 
 
-def _headers(user_email: str, password: str = "secret-pass-123", **extra) -> dict:  # noqa: E501
+def _headers(user_email: str, password: str = "secret-pass-123", **extra) -> dict:
     raw = f"{user_email}:{password}"
     h = {"Authorization": "Basic " + base64.b64encode(raw.encode()).decode()}
     h.update(extra)
